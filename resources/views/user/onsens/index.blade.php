@@ -17,6 +17,7 @@
                 <th>設備</th>
                 <th>泉質</th>
                 <th>住所</th>
+                <th>URL</th>
                 <th>アクション</th>
             </tr>
         </thead>
@@ -30,6 +31,15 @@
                 <td>{{ $onsen->facility }}</td>
                 <td>{{ $onsen->spring_quality }}</td>
                 <td>{{ $onsen->address }}</td>
+                <td>
+                    @if($onsen->urladdress)
+                        <a href="{{ $onsen->urladdress }}" target="_blank" class="btn btn-outline-info btn-sm">
+                            公式サイト
+                        </a>
+                    @else
+                        <span class="text-muted">なし</span>
+                    @endif
+                </td>
                 <td>
                     <a href="{{ route('onsens.edit', $onsen->id) }}" class="btn btn-outline-warning">編集</a>
                     <form action="{{ route('onsens.destroy', $onsen->id) }}" method="POST" style="display:inline;">
